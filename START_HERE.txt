@@ -1,0 +1,18 @@
+POLYGLOT MINI APP — БЫСТРЫЙ СТАРТ
+
+1. Открой папку PolyglotMiniApp в PyCharm.
+2. В Terminal выполни:
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+3. Скопируй .env.example в .env.
+4. Для локального просмотра можно оставить ALLOW_LOCAL_TEST=true.
+5. Запусти сайт:
+   python app.py
+6. Открой http://127.0.0.1:5000
+
+Для работы внутри Telegram потребуется публичный HTTPS-адрес сайта и новый токен из @BotFather.
+Запуск бота после настройки .env: python bot.py
+
+ОБЯЗАТЕЛЬНО: токен, который раньше публиковался в переписке, отзови командой /revoke.
+Не вставляй токен в исходный код и не публикуй файл .env.
