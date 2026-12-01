@@ -1,160 +1,440 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f7fc">
-  <title>Polyglot — переводчик</title>
-  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f7fc">
+    <title>Polyglot — переводчик</title>
+    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <div class="app-shell">
+<div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#translator" aria-label="Polyglot — главная">
-        <span class="brand-mark">P</span>
-        <span class="brand-copy"><strong>Polyglot</strong><small>Language workspace</small></span>
-      </a>
+        <a class="brand" href="#translator" aria-label="Polyglot — главная">
+            <span class="brand-mark">P</span>
+            <span class="brand-copy">
+                <strong>Polyglot</strong>
+                <small>Language workspace</small>
+            </span>
+        </a>
 
-      <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
-      <nav class="side-nav" aria-label="Главная навигация">
-        <button class="nav-item active" data-tab="translator"><span class="nav-icon">文</span><span>Переводчик</span></button>
-        <button class="nav-item" data-tab="history"><span class="nav-icon">◷</span><span>История</span><span class="nav-counter" id="history-nav-count">0</span></button>
-        <button class="nav-item" data-tab="reminders"><span class="nav-icon">♧</span><span>Напоминания</span></button>
-      </nav>
+        <div class="sidebar-label" data-i18n="workspace">РАБОЧЕЕ ПРОСТРАНСТВО</div>
 
-      <div class="sidebar-spacer"></div>
-      <div class="sidebar-note">
-        <span class="note-spark">✦</span>
-        <strong>Изучай языки каждый день</strong>
-        <p>Сохраняй полезные переводы и возвращайся к ним в любое время.</p>
-      </div>
-      <button class="nav-item profile-nav" data-tab="profile"><span class="nav-icon">◎</span><span>Профиль</span></button>
+        <nav class="side-nav" aria-label="Главная навигация">
+            <button class="nav-item active" data-tab="translator">
+                <span class="nav-icon">文</span>
+                <span data-i18n="translator">Переводчик</span>
+            </button>
+
+            <button class="nav-item" data-tab="history">
+                <span class="nav-icon">◷</span>
+                <span data-i18n="history">История</span>
+                <span class="nav-counter" id="history-nav-count">0</span>
+            </button>
+
+            <button class="nav-item" data-tab="reminders">
+                <span class="nav-icon">♧</span>
+                <span data-i18n="reminders">Напоминания</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-note">
+            <span class="note-spark">✦</span>
+            <strong data-i18n="daily_learning">Изучай языки каждый день</strong>
+            <p data-i18n="save_translations">
+                Сохраняй полезные переводы и возвращайся к ним в любое время.
+            </p>
+        </div>
+
+        <button class="nav-item profile-nav" data-tab="profile">
+            <span class="nav-icon">◎</span>
+            <span data-i18n="profile">Профиль</span>
+        </button>
     </aside>
 
     <main class="main-area">
-      <header class="topbar">
-        <div class="topbar-mobile-brand"><span class="brand-mark small">P</span><strong>Polyglot</strong></div>
-        <div class="topbar-context"><span class="online-dot"></span><span>Ваше языковое пространство</span></div>
-        <button class="user-chip" data-tab="profile" aria-label="Открыть профиль">
-          <span class="user-avatar" id="header-avatar">P</span>
-          <span class="user-chip-name" id="header-name">Пользователь</span>
-          <span class="chevron">⌄</span>
-        </button>
-      </header>
-
-      <div class="content-wrap">
-        <!-- TRANSLATOR -->
-        <section class="page active" id="page-translator">
-          <div class="page-heading">
-            <div>
-              <div class="eyebrow">ВАШ ЛИЧНЫЙ ПОМОЩНИК</div>
-              <h1>Переводчик</h1>
-              <p>Переводите тексты между языками за несколько секунд.</p>
-            </div>
-            <div class="heading-badge"><span>✦</span> Быстрый перевод</div>
-          </div>
-
-          <div class="translator-card panel">
-            <div class="language-row">
-              <label class="language-select-wrap">
-                <span class="field-label">С какого языка</span>
-                <select id="source-lang" class="language-select" aria-label="Исходный язык"></select>
-              </label>
-              <button id="swap-languages" class="swap-button" type="button" title="Поменять языки местами" aria-label="Поменять языки местами">⇄</button>
-              <label class="language-select-wrap">
-                <span class="field-label">На какой язык</span>
-                <select id="target-lang" class="language-select" aria-label="Язык перевода"></select>
-              </label>
+        <header class="topbar">
+            <div class="topbar-mobile-brand">
+                <span class="brand-mark small">P</span>
+                <strong>Polyglot</strong>
             </div>
 
-            <div class="editor-grid">
-              <div class="text-editor source-editor">
-                <div class="editor-topline"><label for="source-text">Исходный текст</label><button class="text-action" id="clear-source" type="button">Очистить</button></div>
-                <textarea id="source-text" maxlength="5000" placeholder="Введите текст, который хотите перевести..."></textarea>
-                <div class="editor-footer"><span id="char-count">0 / 5000</span><span class="editor-hint">Введите или вставьте текст</span></div>
-              </div>
-              <div class="text-editor result-editor">
-                <div class="editor-topline"><span>Перевод</span><button class="text-action" id="copy-result" type="button" disabled>Копировать ⧉</button></div>
-                <div class="translation-result" id="translation-result" aria-live="polite"><span class="result-placeholder-icon">文</span><p>Здесь появится перевод</p><small>Выберите языки и введите текст слева</small></div>
-                <div class="editor-footer"><span id="result-language">Ожидает текст</span><span class="result-state" id="result-state">● Готов к работе</span></div>
-              </div>
+            <div class="topbar-context">
+                <span class="online-dot"></span>
+                <span data-i18n="workspace_context">Ваше языковое пространство</span>
             </div>
 
-            <div class="translator-actions">
-              <span class="provider-note"><span class="provider-dot"></span> Перевод на базе MyMemory</span>
-              <button class="primary-button" id="translate-button" type="button"><span class="button-icon">文</span><span>Перевести</span><span class="button-arrow">→</span></button>
+            <button class="user-chip" data-tab="profile" aria-label="Открыть профиль">
+                <span class="user-avatar" id="header-avatar">P</span>
+                <span class="user-chip-name" id="header-name">Пользователь</span>
+                <span class="chevron">⌄</span>
+            </button>
+
+            <div class="header-controls">
+                <select id="interface-language" class="interface-language"
+                        aria-label="Язык интерфейса">
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ky">🇰🇬 Кыргызча</option>
+                </select>
+
+                <button id="theme-toggle" class="theme-toggle">
+                    🌙 Тёмная тема
+                </button>
             </div>
-          </div>
-          <div class="info-strip"><span class="info-icon">ⓘ</span><span>MyMemory ограничивает бесплатный анонимный перевод до 5 000 символов в день. Доступность качества зависит от выбранной языковой пары.</span></div>
-        </section>
+        </header>
 
-        <!-- HISTORY -->
-        <section class="page" id="page-history">
-          <div class="page-heading">
-            <div><div class="eyebrow">ВАШИ СОХРАНЁННЫЕ РАБОТЫ</div><h1>История переводов</h1><p>Все ваши переводы собраны в одном месте.</p></div>
-            <div class="heading-badge"><span>◷</span> Последние 100</div>
-          </div>
-          <div class="panel list-panel">
-            <div class="list-panel-header"><div><h2>Недавние переводы</h2><p>Нажмите на перевод, чтобы скопировать результат.</p></div><span class="count-pill" id="history-count">0 записей</span></div>
-            <div id="history-list" class="history-list"><div class="empty-state"><span>◷</span><strong>История пока пуста</strong><p>Ваши переводы появятся здесь автоматически.</p></div></div>
-          </div>
-        </section>
+        <div class="content-wrap">
 
-        <!-- REMINDERS -->
-        <section class="page" id="page-reminders">
-          <div class="page-heading">
-            <div><div class="eyebrow">НЕ ЗАБУДЬ ВАЖНОЕ</div><h1>Напоминания</h1><p>Планируйте занятия и важные языковые задачи.</p></div>
-            <div class="heading-badge"><span>♧</span> Ваш план</div>
-          </div>
-          <div class="panel reminder-create">
-            <div class="list-panel-header"><div><h2>Новое напоминание</h2><p>Добавьте задачу и, при необходимости, время уведомления.</p></div></div>
-            <form id="reminder-form" class="reminder-form">
-              <label class="form-field"><span>Что нужно сделать?</span><input id="reminder-title" type="text" maxlength="300" placeholder="Например: повторить 10 новых слов" required></label>
-              <label class="form-field"><span>Дата и время уведомления <small>(необязательно)</small></span><input id="reminder-due" type="datetime-local"></label>
-              <button class="primary-button" type="submit"><span>＋</span> Добавить напоминание</button>
-            </form>
-            <p class="reminder-footnote">Уведомление в Telegram отправляется, когда бот запущен, приложение размещено в интернете, а пользователь уже нажал /start у бота.</p>
-          </div>
-          <div class="panel list-panel reminders-list-panel">
-            <div class="list-panel-header"><div><h2>Мои задачи</h2><p>Отмечайте выполненные задачи или удаляйте ненужные.</p></div><span class="count-pill" id="reminder-count">0 задач</span></div>
-            <div id="reminder-list" class="reminder-list"><div class="empty-state"><span>♧</span><strong>Пока нет напоминаний</strong><p>Добавьте первую задачу выше.</p></div></div>
-          </div>
-        </section>
+            <!-- TRANSLATOR -->
+            <section class="page active" id="page-translator">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow" data-i18n="personal_helper">
+                            ВАШ ЛИЧНЫЙ ПОМОЩНИК
+                        </div>
 
-        <!-- PROFILE -->
-        <section class="page" id="page-profile">
-          <div class="page-heading"><div><div class="eyebrow">ВАШ АККАУНТ</div><h1>Профиль</h1><p>Информация и статистика вашего Polyglot.</p></div></div>
-          <div class="profile-grid">
-            <div class="panel profile-card">
-              <div class="profile-cover"></div>
-              <div class="profile-details">
-                <div class="profile-avatar" id="profile-avatar">P</div>
-                <h2 id="profile-name">Пользователь</h2>
-                <p id="profile-username">Локальный режим</p>
-                <span class="profile-tag"><span class="online-dot"></span> Аккаунт активен</span>
-              </div>
-            </div>
-            <div class="profile-stats">
-              <div class="panel stat-card"><span class="stat-icon blue">文</span><div><strong id="stat-translations">0</strong><span>Всего переводов</span></div></div>
-              <div class="panel stat-card"><span class="stat-icon violet">♧</span><div><strong id="stat-reminders">0</strong><span>Напоминаний</span></div></div>
-              <div class="panel stat-card"><span class="stat-icon green">◎</span><div><strong id="stat-language">Русский</strong><span>Язык интерфейса</span></div></div>
-            </div>
-          </div>
-          <div class="info-strip profile-info"><span class="info-icon">ⓘ</span><span>Данные профиля поступают из Telegram при открытии Mini App. История и напоминания хранятся в базе данных проекта.</span></div>
-        </section>
-      </div>
+                        <h1 data-i18n="translator_title">Переводчик</h1>
 
-      <nav class="mobile-nav" aria-label="Мобильная навигация">
-        <button class="mobile-nav-item active" data-tab="translator"><span>文</span><small>Перевод</small></button>
-        <button class="mobile-nav-item" data-tab="history"><span>◷</span><small>История</small></button>
-        <button class="mobile-nav-item" data-tab="reminders"><span>♧</span><small>Задачи</small></button>
-        <button class="mobile-nav-item" data-tab="profile"><span>◎</span><small>Профиль</small></button>
-      </nav>
+                        <p data-i18n="translator_description">
+                            Переводите тексты между языками за несколько секунд.
+                        </p>
+                    </div>
+
+                    <div class="heading-badge">
+                        <span>✦</span>
+                        <span data-i18n="quick_translation">Быстрый перевод</span>
+                    </div>
+                </div>
+
+                <div class="translator-card panel">
+                    <div class="language-row">
+                        <label class="language-select-wrap">
+                            <span class="field-label" data-i18n="source_language">
+                                С какого языка
+                            </span>
+                            <select id="source-lang" class="language-select"
+                                    aria-label="Исходный язык"></select>
+                        </label>
+
+                        <button id="swap-languages" class="swap-button" type="button"
+                                title="Поменять языки местами"
+                                aria-label="Поменять языки местами">⇄</button>
+
+                        <label class="language-select-wrap">
+                            <span class="field-label" data-i18n="target_language">
+                                На какой язык
+                            </span>
+                            <select id="target-lang" class="language-select"
+                                    aria-label="Язык перевода"></select>
+                        </label>
+                    </div>
+
+                    <div class="editor-grid">
+                        <div class="text-editor source-editor">
+                            <div class="editor-topline">
+                                <label for="source-text" data-i18n="source_text">
+                                    Исходный текст
+                                </label>
+
+                                <button class="text-action" id="clear-source" type="button"
+                                        data-i18n="clear">Очистить</button>
+                            </div>
+
+                            <textarea id="source-text" maxlength="5000"
+                                      data-i18n-placeholder="enter_text"
+                                      placeholder="Введите текст, который хотите перевести..."></textarea>
+
+                            <div class="editor-footer">
+                                <span id="char-count">0 / 5000</span>
+                                <span class="editor-hint" data-i18n="enter_or_paste">
+                                    Введите или вставьте текст
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="text-editor result-editor">
+                            <div class="editor-topline">
+                                <span data-i18n="translation">Перевод</span>
+
+                                <button class="text-action" id="copy-result" type="button"
+                                        disabled>
+                                    <span data-i18n="copy">Копировать</span> ⧉
+                                </button>
+                            </div>
+
+                            <div class="translation-result" id="translation-result"
+                                 aria-live="polite">
+                                <span class="result-placeholder-icon">文</span>
+                                <p data-i18n="result_placeholder">
+                                    Здесь появится перевод
+                                </p>
+                                <small data-i18n="result_hint">
+                                    Выберите языки и введите текст слева
+                                </small>
+                            </div>
+
+                            <div class="editor-footer">
+                                <span id="result-language" data-i18n="waiting_text">
+                                    Ожидает текст
+                                </span>
+                                <span class="result-state" id="result-state"
+                                      data-i18n="ready">● Готов к работе</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="translator-actions">
+                        <span class="provider-note">
+                            <span class="provider-dot"></span>
+                            <span data-i18n="provider_note">Перевод на базе MyMemory</span>
+                        </span>
+
+                        <button class="primary-button" id="translate-button" type="button">
+                            <span class="button-icon">文</span>
+                            <span data-i18n="translate">Перевести</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-strip">
+                    <span class="info-icon">ⓘ</span>
+                    <span data-i18n="translation_limit">
+                        MyMemory ограничивает бесплатный анонимный перевод до 5 000
+                        символов в день. Доступность качества зависит от выбранной языковой пары.
+                    </span>
+                </div>
+            </section>
+
+            <!-- HISTORY -->
+            <section class="page" id="page-history">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow" data-i18n="saved_work">
+                            ВАШИ СОХРАНЁННЫЕ РАБОТЫ
+                        </div>
+
+                        <h1 data-i18n="history_title">История переводов</h1>
+
+                        <p data-i18n="history_description">
+                            Все ваши переводы собраны в одном месте.
+                        </p>
+                    </div>
+
+                    <div class="heading-badge">
+                        <span>◷</span>
+                        <span data-i18n="last_100">Последние 100</span>
+                    </div>
+                </div>
+
+                <div class="panel list-panel">
+                    <div class="list-panel-header">
+                        <div>
+                            <h2 data-i18n="recent_translations">Недавние переводы</h2>
+                            <p data-i18n="history_hint">
+                                Нажмите на перевод, чтобы скопировать результат.
+                            </p>
+                        </div>
+
+                        <span class="count-pill" id="history-count">0 записей</span>
+                    </div>
+
+                    <div id="history-list" class="history-list">
+                        <div class="empty-state">
+                            <span>◷</span>
+                            <strong data-i18n="history_empty">История пока пуста</strong>
+                            <p data-i18n="history_empty_hint">
+                                Ваши переводы появятся здесь автоматически.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REMINDERS -->
+            <section class="page" id="page-reminders">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow" data-i18n="remember_important">
+                            НЕ ЗАБУДЬ ВАЖНОЕ
+                        </div>
+
+                        <h1 data-i18n="reminders_title">Напоминания</h1>
+
+                        <p data-i18n="reminders_description">
+                            Планируйте занятия и важные языковые задачи.
+                        </p>
+                    </div>
+
+                    <div class="heading-badge">
+                        <span>♧</span>
+                        <span data-i18n="your_plan">Ваш план</span>
+                    </div>
+                </div>
+
+                <div class="panel reminder-create">
+                    <div class="list-panel-header">
+                        <div>
+                            <h2 data-i18n="new_reminder">Новое напоминание</h2>
+                            <p data-i18n="reminder_create_hint">
+                                Добавьте задачу и, при необходимости, время уведомления.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="reminder-form" class="reminder-form">
+                        <label class="form-field">
+                            <span data-i18n="what_to_do">Что нужно сделать?</span>
+                            <input id="reminder-title" type="text" maxlength="300"
+                                   data-i18n-placeholder="reminder_example"
+                                   placeholder="Например: повторить 10 новых слов"
+                                   required>
+                        </label>
+
+                        <label class="form-field">
+                            <span>
+                                <span data-i18n="notification_date">Дата и время уведомления</span>
+                                <small data-i18n="optional">(необязательно)</small>
+                            </span>
+                            <input id="reminder-due" type="datetime-local">
+                        </label>
+
+                        <button class="primary-button" type="submit">
+                            <span>＋</span>
+                            <span data-i18n="add_reminder">Добавить напоминание</span>
+                        </button>
+                    </form>
+
+                    <p class="reminder-footnote" data-i18n="reminder_note">
+                        Уведомление в Telegram отправляется, когда бот запущен,
+                        приложение размещено в интернете, а пользователь уже нажал /start у бота.
+                    </p>
+                </div>
+
+                <div class="panel list-panel reminders-list-panel">
+                    <div class="list-panel-header">
+                        <div>
+                            <h2 data-i18n="my_tasks">Мои задачи</h2>
+                            <p data-i18n="tasks_hint">
+                                Отмечайте выполненные задачи или удаляйте ненужные.
+                            </p>
+                        </div>
+
+                        <span class="count-pill" id="reminder-count">0 задач</span>
+                    </div>
+
+                    <div id="reminder-list" class="reminder-list">
+                        <div class="empty-state">
+                            <span>♧</span>
+                            <strong data-i18n="reminders_empty">
+                                Пока нет напоминаний
+                            </strong>
+                            <p data-i18n="reminders_empty_hint">
+                                Добавьте первую задачу выше.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page" id="page-profile">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow" data-i18n="your_account">ВАШ АККАУНТ</div>
+
+                        <h1 data-i18n="profile_title">Профиль</h1>
+
+                        <p data-i18n="profile_description">
+                            Информация и статистика вашего Polyglot.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="panel profile-card">
+                        <div class="profile-cover"></div>
+
+                        <div class="profile-details">
+                            <div class="profile-avatar" id="profile-avatar">P</div>
+                            <h2 id="profile-name">Пользователь</h2>
+                            <p id="profile-username">Локальный режим</p>
+
+                            <span class="profile-tag">
+                                <span class="online-dot"></span>
+                                <span data-i18n="account_active">Аккаунт активен</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="panel stat-card">
+                            <span class="stat-icon blue">文</span>
+                            <div>
+                                <strong id="stat-translations">0</strong>
+                                <span data-i18n="total_translations">Всего переводов</span>
+                            </div>
+                        </div>
+
+                        <div class="panel stat-card">
+                            <span class="stat-icon violet">♧</span>
+                            <div>
+                                <strong id="stat-reminders">0</strong>
+                                <span data-i18n="reminders">Напоминаний</span>
+                            </div>
+                        </div>
+
+                        <div class="panel stat-card">
+                            <span class="stat-icon green">◎</span>
+                            <div>
+                                <strong id="stat-language">Русский</strong>
+                                <span data-i18n="interface_language">Язык интерфейса</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-strip profile-info">
+                    <span class="info-icon">ⓘ</span>
+                    <span data-i18n="profile_info">
+                        Данные профиля поступают из Telegram при открытии Mini App.
+                        История и напоминания хранятся в базе данных проекта.
+                    </span>
+                </div>
+            </section>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Мобильная навигация">
+            <button class="mobile-nav-item active" data-tab="translator">
+                <span>文</span>
+                <small data-i18n="translate_short">Перевод</small>
+            </button>
+
+            <button class="mobile-nav-item" data-tab="history">
+                <span>◷</span>
+                <small data-i18n="history">История</small>
+            </button>
+
+            <button class="mobile-nav-item" data-tab="reminders">
+                <span>♧</span>
+                <small data-i18n="tasks_short">Задачи</small>
+            </button>
+
+            <button class="mobile-nav-item" data-tab="profile">
+                <span>◎</span>
+                <small data-i18n="profile">Профиль</small>
+            </button>
+        </nav>
     </main>
-  </div>
+</div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

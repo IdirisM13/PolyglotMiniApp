@@ -10,6 +10,216 @@ let languages = [];
 let latestTranslation = "";
 let toastTimer = null;
 
+
+const translations = {
+    ru: {
+        translator: "Переводчик",
+        history: "История",
+        reminders: "Напоминания",
+        profile: "Профиль",
+        translator_title: "Переводчик",
+        translator_description: "Переводите тексты между языками за несколько секунд.",
+        source_language: "С какого языка",
+        target_language: "На какой язык",
+        source_text: "Исходный текст",
+        clear: "Очистить",
+        enter_text: "Введите текст, который хотите перевести...",
+        translation: "Перевод",
+        translate: "Перевести",
+        copy: "Копировать",
+        history_title: "История переводов",
+        reminders_title: "Напоминания",
+        profile_title: "Профиль",
+        interface_language: "Язык интерфейса",
+
+        workspace: "РАБОЧЕЕ ПРОСТРАНСТВО",
+        daily_learning: "Изучай языки каждый день",
+        save_translations: "Сохраняй полезные переводы и возвращайся к ним в любое время.",
+        workspace_context: "Ваше языковое пространство",
+        personal_helper: "ВАШ ЛИЧНЫЙ ПОМОЩНИК",
+        quick_translation: "Быстрый перевод",
+        enter_or_paste: "Введите или вставьте текст",
+        result_placeholder: "Здесь появится перевод",
+        result_hint: "Выберите языки и введите текст слева",
+        waiting_text: "Ожидает текст",
+        ready: "● Готов к работе",
+        provider_note: "Перевод на базе MyMemory",
+        translation_limit: "MyMemory ограничивает бесплатный анонимный перевод до 5 000 символов в день. Доступность качества зависит от выбранной языковой пары.",
+
+        saved_work: "ВАШИ СОХРАНЁННЫЕ РАБОТЫ",
+        history_description: "Все ваши переводы собраны в одном месте.",
+        last_100: "Последние 100",
+        recent_translations: "Недавние переводы",
+        history_hint: "Нажмите на перевод, чтобы скопировать результат.",
+        history_empty: "История пока пуста",
+        history_empty_hint: "Ваши переводы появятся здесь автоматически.",
+
+        remember_important: "НЕ ЗАБУДЬ ВАЖНОЕ",
+        reminders_description: "Планируйте занятия и важные языковые задачи.",
+        your_plan: "Ваш план",
+        new_reminder: "Новое напоминание",
+        reminder_create_hint: "Добавьте задачу и, при необходимости, время уведомления.",
+        what_to_do: "Что нужно сделать?",
+        reminder_example: "Например: повторить 10 новых слов",
+        notification_date: "Дата и время уведомления",
+        optional: "(необязательно)",
+        add_reminder: "Добавить напоминание",
+        reminder_note: "Уведомление в Telegram отправляется, когда бот запущен, приложение размещено в интернете, а пользователь уже нажал /start у бота.",
+        my_tasks: "Мои задачи",
+        tasks_hint: "Отмечайте выполненные задачи или удаляйте ненужные.",
+        reminders_empty: "Пока нет напоминаний",
+        reminders_empty_hint: "Добавьте первую задачу выше.",
+
+        your_account: "ВАШ АККАУНТ",
+        profile_description: "Информация и статистика вашего Polyglot.",
+        account_active: "Аккаунт активен",
+        total_translations: "Всего переводов",
+        profile_info: "Данные профиля поступают из Telegram при открытии Mini App. История и напоминания хранятся в базе данных проекта.",
+
+        translate_short: "Перевод",
+        tasks_short: "Задачи"
+    },
+
+    en: {
+        translator: "Translator",
+        history: "History",
+        reminders: "Reminders",
+        profile: "Profile",
+        translator_title: "Translator",
+        translator_description: "Translate texts between languages in seconds.",
+        source_language: "From language",
+        target_language: "To language",
+        source_text: "Original text",
+        clear: "Clear",
+        enter_text: "Enter the text you want to translate...",
+        translation: "Translation",
+        translate: "Translate",
+        copy: "Copy",
+        history_title: "Translation history",
+        reminders_title: "Reminders",
+        profile_title: "Profile",
+        interface_language: "Interface language",
+
+        workspace: "WORKSPACE",
+        daily_learning: "Learn languages every day",
+        save_translations: "Save useful translations and come back to them anytime.",
+        workspace_context: "Your language workspace",
+        personal_helper: "YOUR PERSONAL ASSISTANT",
+        quick_translation: "Quick translation",
+        enter_or_paste: "Type or paste your text",
+        result_placeholder: "Your translation will appear here",
+        result_hint: "Select languages and enter text on the left",
+        waiting_text: "Waiting for text",
+        ready: "● Ready to work",
+        provider_note: "Powered by MyMemory",
+        translation_limit: "MyMemory limits free anonymous translation to 5,000 characters per day. Translation quality depends on the selected language pair.",
+
+        saved_work: "YOUR SAVED WORK",
+        history_description: "All your translations are collected in one place.",
+        last_100: "Last 100",
+        recent_translations: "Recent translations",
+        history_hint: "Click a translation to copy the result.",
+        history_empty: "Your history is empty",
+        history_empty_hint: "Your translations will appear here automatically.",
+
+        remember_important: "DON'T FORGET WHAT MATTERS",
+        reminders_description: "Plan your lessons and important language tasks.",
+        your_plan: "Your plan",
+        new_reminder: "New reminder",
+        reminder_create_hint: "Add a task and, optionally, a notification time.",
+        what_to_do: "What needs to be done?",
+        reminder_example: "For example: review 10 new words",
+        notification_date: "Notification date and time",
+        optional: "(optional)",
+        add_reminder: "Add reminder",
+        reminder_note: "Telegram notifications are sent when the bot is running, the app is hosted online, and the user has already pressed /start in the bot.",
+        my_tasks: "My tasks",
+        tasks_hint: "Mark completed tasks or delete the ones you no longer need.",
+        reminders_empty: "No reminders yet",
+        reminders_empty_hint: "Add your first task above.",
+
+        your_account: "YOUR ACCOUNT",
+        profile_description: "Your Polyglot information and statistics.",
+        account_active: "Account active",
+        total_translations: "Total translations",
+        profile_info: "Profile data comes from Telegram when you open the Mini App. History and reminders are stored in the project database.",
+
+        translate_short: "Translate",
+        tasks_short: "Tasks"
+    },
+
+    ky: {
+        translator: "Котормочу",
+        history: "Тарых",
+        reminders: "Эскертмелер",
+        profile: "Профиль",
+        translator_title: "Котормочу",
+        translator_description: "Тексттерди тилдер арасында бир нече секундда которуңуз.",
+        source_language: "Кайсы тилден",
+        target_language: "Кайсы тилге",
+        source_text: "Баштапкы текст",
+        clear: "Тазалоо",
+        enter_text: "Которгуңуз келген текстти киргизиңиз...",
+        translation: "Котормо",
+        translate: "Которуу",
+        copy: "Көчүрүү",
+        history_title: "Котормолор тарыхы",
+        reminders_title: "Эскертмелер",
+        profile_title: "Профиль",
+        interface_language: "Интерфейс тили",
+
+        workspace: "ЖУМУШ АЙМАГЫ",
+        daily_learning: "Күн сайын тил үйрөнүңүз",
+        save_translations: "Пайдалуу котормолорду сактап, аларга каалаган убакта кайтыңыз.",
+        workspace_context: "Сиздин тил мейкиндигиңиз",
+        personal_helper: "СИЗДИН ЖЕКЕ ЖАРДАМЧЫҢЫЗ",
+        quick_translation: "Тез которуу",
+        enter_or_paste: "Текстти киргизиңиз же чаптаңыз",
+        result_placeholder: "Котормо бул жерде пайда болот",
+        result_hint: "Тилдерди тандап, сол жакка текст киргизиңиз",
+        waiting_text: "Текст күтүлүүдө",
+        ready: "● Иштөөгө даяр",
+        provider_note: "MyMemory аркылуу которуу",
+        translation_limit: "MyMemory акысыз анонимдүү которууну күнүнө 5 000 белги менен чектейт. Котормонун сапаты тандалган тилдерге жараша болот.",
+
+        saved_work: "САКТАЛГАН ИШТЕРИҢИЗ",
+        history_description: "Бардык котормолоруңуз бир жерде чогултулган.",
+        last_100: "Акыркы 100",
+        recent_translations: "Акыркы котормолор",
+        history_hint: "Которулган текстти көчүрүү үчүн аны басыңыз.",
+        history_empty: "Котормолор тарыхы азырынча бош",
+        history_empty_hint: "Котормолоруңуз бул жерде автоматтык түрдө пайда болот.",
+
+        remember_important: "МААНИЛҮҮ НЕРСЕЛЕРДИ УНУТПАҢЫЗ",
+        reminders_description: "Сабактарыңызды жана тил үйрөнүү тапшырмаларын пландаңыз.",
+        your_plan: "Сиздин планыңыз",
+        new_reminder: "Жаңы эскертме",
+        reminder_create_hint: "Тапшырма кошуп, кааласаңыз эскертме убактысын белгилеңиз.",
+        what_to_do: "Эмне кылуу керек?",
+        reminder_example: "Мисалы: 10 жаңы сөздү кайталоо",
+        notification_date: "Эскертме күнү жана убактысы",
+        optional: "(милдеттүү эмес)",
+        add_reminder: "Эскертме кошуу",
+        reminder_note: "Telegram эскертмеси бот иштеп турганда, тиркеме интернетке жайгаштырылганда жана колдонуучу ботто /start баскандан кийин жөнөтүлөт.",
+        my_tasks: "Менин тапшырмаларым",
+        tasks_hint: "Аткарылган тапшырмаларды белгилеңиз же керексиздерин өчүрүңүз.",
+        reminders_empty: "Азырынча эскертмелер жок",
+        reminders_empty_hint: "Жогорудан биринчи тапшырмаңызды кошуңуз.",
+
+        your_account: "СИЗДИН АККАУНТУҢУЗ",
+        profile_description: "Polyglot профилиңиздин маалыматы жана статистикасы.",
+        account_active: "Аккаунт активдүү",
+        total_translations: "Жалпы котормолор",
+        profile_info: "Профиль маалыматы Mini App ачылганда Telegramдан алынат. Котормолордун тарыхы жана эскертмелер долбоордун маалымат базасында сакталат.",
+
+        translate_short: "Которуу",
+        tasks_short: "Тапшырмалар"
+    }
+};
+
+
+let currentLanguage = "ru";
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
@@ -360,15 +570,99 @@ async function updateProfileStats() {
   } catch (_error) { /* Ignore transient stat refresh failures. */ }
 }
 
-function setupTelegram() {
-  if (!telegramApp) return;
-  telegramApp.ready();
-  telegramApp.expand();
-  try {
-    telegramApp.setHeaderColor("#f4f7fc");
-    telegramApp.setBackgroundColor("#f4f7fc");
-  } catch (_error) { /* Older Telegram clients may not support these methods. */ }
+function applyLanguage(lang) {
+    if (!translations[lang]) return;
+
+    currentLanguage = lang;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+
+        if (translations[lang][key]) {
+            element.textContent = translations[lang][key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.dataset.i18nPlaceholder;
+
+        if (translations[lang][key]) {
+            element.placeholder = translations[lang][key];
+        }
+    });
+
+    const languageSelect = $("#interface-language");
+
+    if (languageSelect) {
+        languageSelect.value = lang;
+    }
+
+    localStorage.setItem("interface-language", lang);
 }
+
+function setupLanguage() {
+    const savedLanguage = localStorage.getItem("interface-language");
+
+    const telegramLanguage = telegramApp?.initDataUnsafe?.user?.language_code;
+
+    const initialLanguage = translations[savedLanguage]
+    ? savedLanguage
+    : (translations[telegramLanguage] ? telegramLanguage : "ru");
+
+    applyLanguage(initialLanguage);
+
+    const languageSelect = $("#interface-language");
+
+    if (languageSelect) {
+        languageSelect.addEventListener("change", () => {
+            applyLanguage(languageSelect.value);
+        });
+    }
+}
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-theme", isDark);
+
+    const themeButton = document.getElementById("theme-toggle");
+
+    if (themeButton) {
+        themeButton.textContent = isDark
+            ? "☀️ Светлая тема"
+            : "🌙 Тёмная тема";
+    }
+
+    const background = isDark ? "#101a2b" : "#f4f7fc";
+
+    try {
+        telegramApp?.setHeaderColor(background);
+        telegramApp?.setBackgroundColor(background);
+    } catch (error) {
+        console.warn("Ошибка смены темы:", error);
+    }
+}
+function applyTelegramTheme() {
+    const savedTheme = localStorage.getItem("app-theme");
+
+    const isDark = savedTheme !== null
+        ? savedTheme === "dark"
+        : telegramApp?.colorScheme === "dark";
+
+    applyTheme(isDark);
+}
+
+function setupTelegram() {
+    if (!telegramApp) return;
+
+    telegramApp.ready();
+    telegramApp.expand();
+
+    applyTelegramTheme();
+
+    telegramApp.onEvent("themeChanged", applyTelegramTheme);
+}
+
 
 function setDateMinimum() {
   const input = $("#reminder-due");
@@ -377,9 +671,28 @@ function setDateMinimum() {
     .toISOString().slice(0, 16);
   input.min = local;
 }
+function setupThemeToggle() {
+    const themeButton = document.getElementById("theme-toggle");
 
+    applyTelegramTheme();
+
+    if (!themeButton) return;
+
+    themeButton.addEventListener("click", () => {
+        const isDark = !document.body.classList.contains("dark-theme");
+
+        localStorage.setItem(
+            "app-theme",
+            isDark ? "dark" : "light"
+        );
+
+        applyTheme(isDark);
+    });
+}
 async function init() {
-  setupTelegram();
+    setupTelegram();
+    setupThemeToggle();
+    setupLanguage();
 
   $$('[data-tab]').forEach((button) => {
     button.addEventListener("click", () => setTab(button.dataset.tab));

@@ -230,3 +230,176 @@ h1 { margin: 0; color: #172e53; font-size: clamp(27px, 3vw, 34px); letter-spacin
   .list-panel-header { align-items: flex-start; }
   .count-pill { font-size: 8px; }
 }
+
+/* ==============================
+   DARK THEME
+============================== */
+
+body.dark-theme {
+    --ink: #e6edf7;
+    --muted: #9aa9bd;
+    --line: #29384d;
+    --surface: #172438;
+    --background: #101a2b;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .18);
+
+    color: var(--ink);
+    background: var(--background);
+}
+
+/* Основные элементы */
+
+.dark-theme .sidebar,
+.dark-theme .topbar {
+    background: #172438;
+    border-color: var(--line);
+}
+
+.dark-theme .brand-copy strong,
+.dark-theme h1,
+.dark-theme .list-panel-header h2,
+.dark-theme .profile-details h2,
+.dark-theme .stat-card strong {
+    color: #e6edf7;
+}
+
+.dark-theme .nav-item {
+    color: #a4b2c7;
+}
+
+.dark-theme .nav-item.active {
+    color: #76aaff;
+    background: #243a59;
+}
+
+.dark-theme .nav-item:hover {
+    background: #24364e;
+}
+
+.dark-theme .sidebar-note,
+.dark-theme .heading-badge,
+.dark-theme .info-strip {
+    background: #1d2d43;
+    border-color: #30435c;
+}
+
+.dark-theme .sidebar-note strong,
+.dark-theme .editor-topline,
+.dark-theme .history-translated,
+.dark-theme .reminder-title {
+    color: #dce7f6;
+}
+
+/* Переводчик */
+
+.dark-theme .language-select,
+.dark-theme .form-field input {
+    color: #e6edf7;
+    background-color: #1e3048;
+    border-color: #344862;
+}
+
+.dark-theme .editor-grid,
+.dark-theme .source-editor,
+.dark-theme .history-item,
+.dark-theme .reminder-item {
+    border-color: #304057;
+}
+
+.dark-theme .result-editor {
+    background: #1b2b40;
+}
+
+.dark-theme #source-text,
+.dark-theme .translation-result.has-result {
+    color: #e6edf7;
+}
+
+.dark-theme .translation-result p,
+.dark-theme .translation-result small,
+.dark-theme .editor-footer {
+    color: #91a3bb;
+}
+
+/* История и напоминания */
+
+.dark-theme .count-pill,
+.dark-theme .reminder-status {
+    background: #263c58;
+    color: #a9caff;
+}
+
+.dark-theme .icon-button {
+    background: #1e3048;
+    border-color: #344862;
+    color: #a4b2c7;
+}
+
+/* Профиль */
+
+.dark-theme .profile-card,
+.dark-theme .stat-card {
+    background: #172438;
+    border-color: #29384d;
+}
+
+.dark-theme .profile-avatar {
+    border-color: #172438;
+}
+
+/* Нижняя навигация */
+
+.dark-theme .mobile-nav {
+    background: rgba(23, 36, 56, .96);
+    border-color: #29384d;
+}
+
+.dark-theme .mobile-nav-item {
+    color: #9aa9bd;
+}
+
+.dark-theme .mobile-nav-item.active {
+    color: #76aaff;
+}
+.theme-toggle {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.theme-toggle:hover {
+    opacity: 0.8;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.interface-language {
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .header-controls {
+        gap: 6px;
+    }
+
+    .interface-language {
+        max-width: 125px;
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+}

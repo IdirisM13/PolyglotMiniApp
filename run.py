@@ -6,7 +6,7 @@ or PATH; waits for the new trycloudflare.com URL; writes it to .env; then starts
 bot.py with that URL. Press Ctrl+C once to stop all child processes.
 """
 from __future__ import annotations
-# python run.py для запуска!!!!!
+
 import os
 import re
 import shutil
