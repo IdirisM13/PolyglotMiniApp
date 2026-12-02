@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -123,7 +122,8 @@
 
                         <button id="swap-languages" class="swap-button" type="button"
                                 title="Поменять языки местами"
-                                aria-label="Поменять языки местами">⇄</button>
+                                aria-label="Поменять языки местами">⇄
+                        </button>
 
                         <label class="language-select-wrap">
                             <span class="field-label" data-i18n="target_language">
@@ -142,7 +142,8 @@
                                 </label>
 
                                 <button class="text-action" id="clear-source" type="button"
-                                        data-i18n="clear">Очистить</button>
+                                        data-i18n="clear">Очистить
+                                </button>
                             </div>
 
                             <textarea id="source-text" maxlength="5000"
@@ -342,6 +343,167 @@
                 </div>
             </section>
 
+            <!-- GAMES -->
+            <section class="page" id="page-games">
+
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow" data-i18n="entertainment">
+                            ОТДЫХ И РАЗВЛЕЧЕНИЯ
+                        </div>
+
+                        <h1 data-i18n="games_title">Игры</h1>
+
+                        <p data-i18n="games_description">
+                            Отдыхай, играй и проверяй свою удачу.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel door-game-panel" id="door-game">
+
+                    <!-- GAME STATISTICS -->
+                    <div class="door-game-stats">
+
+                        <div class="door-stat">
+                            <span data-i18n="game_level">Уровень</span>
+                            <strong id="door-level">1</strong>
+                        </div>
+
+                        <div class="door-stat">
+                            <span data-i18n="game_survived">Пройдено</span>
+                            <strong id="door-survived">0</strong>
+                        </div>
+
+                        <div class="door-stat">
+                            <span data-i18n="game_record">Рекорд</span>
+                            <strong id="door-record">0</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- GAME STORY -->
+                    <div class="door-story">
+
+                        <div class="door-story-icon" id="door-story-icon">
+                            🏰
+                        </div>
+
+                        <div>
+                            <div class="eyebrow" data-i18n="door_story_label">
+                                ТВОЯ ИСТОРИЯ
+                            </div>
+
+                            <h2 id="door-story-title">
+                                Таинственный замок
+                            </h2>
+
+                            <p id="door-story-text">
+                                Ты оказался в загадочном замке. Перед тобой три двери.
+                                Только одна позволит тебе продолжить путь.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- CLUE -->
+                    <div class="door-clue">
+
+                        <div class="door-clue-icon">🔎</div>
+
+                        <div>
+                            <strong data-i18n="door_clue_label">
+                                Подсказка
+                            </strong>
+
+                            <p id="door-clue-text">
+                                Внимательно изучи подсказку перед выбором.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- DOOR CHOICE -->
+                    <div class="door-choice-heading">
+
+                        <h2 data-i18n="choose_door">
+                            Выбери дверь
+                        </h2>
+
+                        <p data-i18n="door_select_hint">
+                            Все двери одинаковы. Решение за тобой.
+                        </p>
+
+                    </div>
+
+                    <div class="door-choices">
+
+                        <button class="door-choice" type="button" data-door="0">
+
+                <span class="door-art">
+                    <span class="door-handle"></span>
+                </span>
+
+                            <span data-i18n="door_one">Дверь 1</span>
+
+                        </button>
+
+                        <button class="door-choice" type="button" data-door="1">
+
+                <span class="door-art">
+                    <span class="door-handle"></span>
+                </span>
+
+                            <span data-i18n="door_two">Дверь 2</span>
+
+                        </button>
+
+                        <button class="door-choice" type="button" data-door="2">
+
+                <span class="door-art">
+                    <span class="door-handle"></span>
+                </span>
+
+                            <span data-i18n="door_three">Дверь 3</span>
+
+                        </button>
+
+                    </div>
+
+                    <!-- GAME RESULT -->
+                    <div class="door-feedback" id="door-feedback"
+                         role="status" aria-live="polite" hidden>
+
+                        <strong id="door-feedback-title"></strong>
+
+                        <p id="door-feedback-text"></p>
+
+                    </div>
+
+                    <!-- GAME ACTIONS -->
+                    <div class="door-game-actions">
+
+                        <p id="door-game-message" data-i18n="game_intro">
+                            Выбери одну из трёх дверей и попробуй выжить.
+                        </p>
+
+                        <button class="primary-button" id="door-next-button"
+                                type="button" hidden>
+                            <span data-i18n="door_next">Следующий уровень</span>
+                            →
+                        </button>
+
+                        <button class="primary-button" id="door-restart-button"
+                                type="button" hidden>
+                            ↻ <span data-i18n="door_restart">Начать заново</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
             <!-- PROFILE -->
             <section class="page" id="page-profile">
                 <div class="page-heading">
@@ -388,6 +550,10 @@
                                 <span data-i18n="reminders">Напоминаний</span>
                             </div>
                         </div>
+                        <button class="nav-item" data-tab="games">
+                            <span class="nav-icon">🎮</span>
+                            <span data-i18n="games">Игры</span>
+                        </button>
 
                         <div class="panel stat-card">
                             <span class="stat-icon green">◎</span>
@@ -424,6 +590,10 @@
                 <span>♧</span>
                 <small data-i18n="tasks_short">Задачи</small>
             </button>
+            <button class="mobile-nav-item" data-tab="games">
+                <span>🎮</span>
+                <small data-i18n="games">Игры</small>
+            </button>
 
             <button class="mobile-nav-item" data-tab="profile">
                 <span>◎</span>
@@ -436,5 +606,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/games.js') }}"></script>
 </body>
 </html>
