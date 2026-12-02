@@ -1,4 +1,3 @@
-
 (() => {
     "use strict";
 
@@ -250,6 +249,7 @@
         window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
 
     const recordKey = `polyglot-door-record-${telegramUserId || "local"}`;
+    const progressKey = `polyglot-door-progress-${telegramUserId || "local"}`;
 
     try {
         record = Number(localStorage.getItem(recordKey)) || 0;
@@ -318,6 +318,86 @@
     // ==============================
     // SAVE RECORD
     // ==============================
+
+    function saveGameProgress() {
+        const progress = {
+            version: 1,
+            currentLevel,
+            survived,
+            currentRound,
+            selectedDoor,
+            gameState,
+            lastResult
+        };
+
+        try {
+            localStorage.setItem(
+                progressKey,
+                JSON.stringify(progress)
+            );
+        } catch (error) {
+            console.warn("Не удалось сохранить прогресс:", error);
+        }
+    }
+
+
+    function loadGameProgress() {
+        try {
+            const saved = localStorage.getItem(progressKey);
+
+            if (!saved) return false;
+
+            const data = JSON.parse(saved);
+            const round = data.currentRound;
+
+            const validRound =
+                round &&
+                Number.isInteger(round.safeDoor) &&
+                round.safeDoor >= 0 &&
+                round.safeDoor <= 2 &&
+                ["easy", "medium", "hard"].includes(round.difficulty) &&
+                Number.isInteger(round.scenarioIndex) &&
+                round.scenarioIndex >= 0 &&
+                round.scenarioIndex <= 2 &&
+                round.dangers &&
+                [0, 1, 2]
+                    .filter(index => index !== round.safeDoor)
+                    .every(index =>
+                        dangerTypes.includes(round.dangers[index])
+                    );
+
+            const validState =
+                data.version === 1 &&
+                Number.isInteger(data.currentLevel) &&
+                data.currentLevel >= 1 &&
+                Number.isInteger(data.survived) &&
+                data.survived >= 0 &&
+                ["playing", "won", "lost"].includes(data.gameState) &&
+                (data.selectedDoor === null ||
+                    (Number.isInteger(data.selectedDoor) &&
+                        data.selectedDoor >= 0 &&
+                        data.selectedDoor <= 2)) &&
+                validRound;
+
+            if (!validState) {
+                localStorage.removeItem(progressKey);
+                return false;
+            }
+
+            currentLevel = data.currentLevel;
+            survived = data.survived;
+            currentRound = data.currentRound;
+            selectedDoor = data.selectedDoor;
+            gameState = data.gameState;
+            lastResult = data.lastResult;
+
+            return true;
+
+        } catch (error) {
+            console.warn("Не удалось восстановить прогресс:", error);
+            return false;
+        }
+    }
 
     function updateRecord() {
         if (survived > record) {
@@ -424,7 +504,7 @@
         if (index === currentRound.safeDoor) {
             gameState = "won";
             survived = currentLevel;
-            lastResult = { type: "safe" };
+            lastResult = {type: "safe"};
 
             updateRecord();
 
@@ -450,6 +530,7 @@
             }
         }
 
+        saveGameProgress();
         renderGame();
     }
 
@@ -463,6 +544,7 @@
         gameState = "playing";
         lastResult = null;
 
+        saveGameProgress();
         renderGame();
     }
 
@@ -495,7 +577,12 @@
 
         languageSelect?.addEventListener("change", renderGame);
 
-        startRound();
+        if (loadGameProgress()) {
+            console.log("Игровой прогресс восстановлен!");
+            renderGame();
+        } else {
+            startRound();
+        }
     }
 
     document.addEventListener("DOMContentLoaded", initDoorGame);

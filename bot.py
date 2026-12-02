@@ -24,6 +24,24 @@ if not BOT_TOKEN:
 bot = telebot.TeleBot(BOT_TOKEN)
 init_db()
 
+# Постоянная кнопка открытия Polyglot в меню Telegram
+if WEBAPP_URL.startswith("https://"):
+    try:
+        bot.set_chat_menu_button(
+            menu_button=types.MenuButtonWebApp(
+                text="Открыть",
+                web_app=types.WebAppInfo(
+                    url=WEBAPP_URL
+                )
+            )
+        )
+        print("Кнопка меню Polyglot настроена.")
+
+    except Exception as exc:
+        print(f"Не удалось настроить кнопку меню: {exc}")
+else:
+    print("WEBAPP_URL не настроен. Кнопка меню не установлена.")
+
 
 def telegram_user_to_dict(user) -> dict:
     return {
@@ -44,27 +62,18 @@ def start(message):
         bot.reply_to(
             message,
             "Бот запущен, но Mini App ещё не опубликован.\n\n"
-            "Добавь публичный HTTPS-адрес сайта в WEBAPP_URL в файле .env, "
-            "затем перезапусти бота. Пока можно проверять сайт в браузере."
+            "Добавь публичный HTTPS-адрес сайта в WEBAPP_URL "
+            "в файле .env, затем перезапусти бота."
         )
         return
 
-    keyboard = types.InlineKeyboardMarkup()
-    keyboard.add(
-        types.InlineKeyboardButton(
-            text="Открыть Polyglot",
-            web_app=types.WebAppInfo(url=WEBAPP_URL),
-        )
-    )
     bot.reply_to(
         message,
         "Привет! Это Polyglot — твой личный переводчик.\n\n"
-        "Открой приложение, чтобы переводить тексты, просматривать историю "
-        "и управлять напоминаниями.",
-        reply_markup=keyboard,
+        "Открой приложение через кнопку «Открыть» "
+        "в нижней панели Telegram, чтобы переводить тексты, "
+        "просматривать историю и управлять напоминаниями."
     )
-
-
 @bot.message_handler(commands=["help"])
 def help_command(message):
     bot.reply_to(
